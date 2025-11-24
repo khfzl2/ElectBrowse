@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elect Browser (local demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toolbar">
+    <div id="nav-left">
+      <button id="backBtn" title="Back">&larr;</button>
+      <button id="forwardBtn" title="Forward">&rarr;</button>
+    </div>
+    <input id="addressBar" placeholder="Enter URL (e.g. https://google.com or elect://view.elect or elect://createapp.elect or elect://mysite.ele.browser)" />
+    <div id="nav-right">
+      <button id="goBtn">Go</button>
+    </div>
+  </div>
+
+  <div id="quickbar">
+    <button class="quick" data-url="https://www.google.com">Google</button>
+    <button class="quick" data-url="https://www.youtube.com">YouTube</button>
+    <button class="quick" data-url="https://discord.com/app">Discord</button>
+    <button class="quick" data-url="https://docs.google.com">Google Docs</button>
+    <button class="quick" data-url="elect://createapp.elect">Create App</button>
+    <button class="quick" data-url="elect://view.elect">View Sites</button>
+    <button class="quick" data-url="elect://updates">Updates</button>
+  </div>
+
+  <div id="main">
+    <div id="sidebar">
+      <h3>Bookmarks</h3>
+      <ul id="bookmarks">
+        <!-- populated by JS -->
+      </ul>
+      <hr/>
+      <h3>Saved Sites</h3>
+      <ul id="savedSites">
+        <!-- populated by JS -->
+      </ul>
+    </div>
+
+    <div id="content">
+      <div id="elect-ui">
+        <!-- custom elect pages (create/view/updates) are rendered here by JS -->
+      </div>
+      <iframe id="viewer" sandbox="allow-scripts allow-forms allow-same-origin" srcdoc="<p>Welcome to Elect Browser demo. Use the address bar or quick buttons.</p>"></iframe>
+    </div>
+  </div>
+
+  <template id="createapp-template">
+    <div class="page createapp">
+      <h2>Create App — elect://createapp.elect</h2>
+      <form id="createForm">
+        <label>Personal domain label (no suffix): <input name="domain" required placeholder="mysite" /></label>
+        <p>Domain will be: <strong><span id="domainPreview"></span>.ele.browser</strong></p>
+        <div id="pagesContainer"></div>
+        <button id="addPageBtn" type="button">Add Page</button>
+        <div class="actions">
+          <button type="submit">Save App</button>
+          <button id="cancelCreate" type="button">Cancel</button>
+        </div>
+      </form>
+      <p class="hint">Pages are saved as HTML and rendered with srcdoc. You can add JavaScript in script tags, but external network features will be subject to iframe policies.</p>
+    </div>
+  </template>
+
+  <template id="view-template">
+    <div class="page view">
+      <h2>All Elect Sites — elect://view.elect</h2>
+      <div id="siteList"></div>
+    </div>
+  </template>
+
+  <template id="updates-template">
+    <div class="page updates">
+      <h2>Updates — elect://updates</h2>
+      <ul id="updateList">
+        <li>2025-11-24 — Demo browser created (local, no remote hosting).</li>
+        <li>Future — Add remote hosting and runtime support for languages.</li>
+      </ul>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

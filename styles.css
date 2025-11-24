@@ -1,0 +1,34 @@
+:root{
+  --bg:#0f1720;
+  --panel:#0b1220;
+  --accent:#3b82f6;
+  --muted:#94a3b8;
+  --card:#0f1725;
+}
+
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#071022 0%, #0b1220 100%);color:#e6eef6;min-height:100vh}
+#toolbar{display:flex;align-items:center;padding:8px 12px;gap:8px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.03)}
+#toolbar button{background:transparent;border:1px solid rgba(255,255,255,0.05);color:var(--muted);padding:6px 8px;border-radius:6px;cursor:pointer}
+#toolbar button:hover{border-color:var(--accent);color:#fff}
+#addressBar{flex:1;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);color:#e6eef6}
+#goBtn{background:var(--accent);border:none;color:#022; padding:8px 12px;border-radius:8px;cursor:pointer}
+#quickbar{display:flex;gap:8px;padding:10px;border-bottom:1px solid rgba(255,255,255,0.02)}
+.quick{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:var(--muted);padding:6px 10px;border-radius:6px;cursor:pointer}
+.quick:hover{border-color:var(--accent);color:#fff}
+#main{display:flex;gap:10px;padding:12px}
+#sidebar{width:220px;background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+#content{flex:1;display:flex;flex-direction:column;gap:8px}
+#viewer{flex:1;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:#fff}
+#elect-ui{position:relative;z-index:2}
+.page{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);margin-bottom:8px}
+label{display:block;margin-bottom:8px}
+input[type="text"], textarea{width:100%;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.01);color:#e6eef6}
+textarea{min-height:120px;font-family:monospace}
+button#addPageBtn{margin-top:8px}
+.actions{margin-top:10px;display:flex;gap:8px}
+.hint{color:var(--muted);font-size:13px}
+ul{padding-left:16px;margin:6px 0}
+li.siteItem{margin:8px 0}
+.smallBtn{font-size:12px;padding:6px 8px;border-radius:6px}
+.saved-page{border:1px dashed rgba(255,255,255,0.03);padding:8px;margin:6px 0;border-radius:6px}
