@@ -1,0 +1,5 @@
+Flask>=2.0
+# optional: desktop window (only needed if you want the native window)
+pywebview>=3.8; python_version >= "3.8"
+# optional: when you want to package into a single executable
+pyinstaller>=5.0
